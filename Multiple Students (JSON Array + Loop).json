@@ -1,0 +1,134 @@
+{
+  "name": "Multiple Students (JSON Array + Loop)",
+  "nodes": [
+    {
+      "parameters": {},
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        -592,
+        -16
+      ],
+      "id": "f9bbbd9f-183d-4123-b5a7-64be0f71fba2",
+      "name": "When clicking ‘Execute workflow’"
+    },
+    {
+      "parameters": {
+        "jsCode": "return [\n  { json: { studentName: \"Ali\", marks: 90 } },\n  { json: { studentName: \"Sara\", marks: 55 } },\n  { json: { studentName: \"Ahmed\", marks: 75 } },\n  { json: { studentName: \"Ayesha\", marks: 40 } },\n  { json: { studentName: \"Usman\", marks: 85 } }\n];"
+      },
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        -336,
+        -16
+      ],
+      "id": "1e785228-2d90-4e31-9684-de3f34157fc9",
+      "name": "Code in JavaScript"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 3
+          },
+          "conditions": [
+            {
+              "id": "42bf623d-ab03-4afc-b908-fa9376bf9723",
+              "leftValue": "={{ $json.marks }}",
+              "rightValue": 40,
+              "operator": {
+                "type": "number",
+                "operation": "gt"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.3,
+      "position": [
+        -128,
+        -16
+      ],
+      "id": "07b0754e-0c03-48a8-9ce9-bcfcf4352548",
+      "name": "If"
+    },
+    {
+      "parameters": {
+        "fromEmail": "azharud27@gmail.com",
+        "toEmail": "azhardin588@gmail.com",
+        "subject": "n8n ",
+        "html": "n8n sikho",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.emailSend",
+      "typeVersion": 2.1,
+      "position": [
+        80,
+        -112
+      ],
+      "id": "4cd2764d-c344-4e15-b509-e2f118668278",
+      "name": "Send an Email",
+      "webhookId": "86b1a7af-1ce2-4226-a377-0485d48697bd",
+      "credentials": {
+        "smtp": {
+          "id": "PpbX5brnKbadGDH4",
+          "name": "SMTP account 2"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When clicking ‘Execute workflow’": {
+      "main": [
+        [
+          {
+            "node": "Code in JavaScript",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Code in JavaScript": {
+      "main": [
+        [
+          {
+            "node": "If",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "If": {
+      "main": [
+        [
+          {
+            "node": "Send an Email",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "8000398b-abfe-4859-9294-64a2af1ecf0b",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "67169d14a642976878fed6ada6e82bcafbf7dc87a6160b55d11989439e925651"
+  },
+  "id": "FF7B2hpalQHYxSEc",
+  "tags": []
+}
